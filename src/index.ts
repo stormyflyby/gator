@@ -1,0 +1,20 @@
+import { CommandsRegistry, registerCommand, runCommand } from "./command";
+import { handlerLogin } from "./login";
+
+function main() {
+  const registry: CommandsRegistry = {};
+  registerCommand(registry, "login", handlerLogin);
+
+  const args = process.argv;
+  if (args.length < 3) {
+    throw new Error(
+      "not enough arguments provided\nusage: npm run start <commandName> <arguments>",
+    );
+  }
+
+  const cmdName = args[2];
+  const cmdArgs = args.slice(3);
+  runCommand(registry, cmdName, ...cmdArgs);
+}
+
+main();
