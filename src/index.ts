@@ -1,5 +1,5 @@
-import { CommandsRegistry, registerCommand, runCommand } from "./command";
-import { handlerLogin } from "./login";
+import { CommandsRegistry, registerCommand, runCommand } from "./command.js";
+import { handlerLogin } from "./login.js";
 
 function main() {
   const registry: CommandsRegistry = {};

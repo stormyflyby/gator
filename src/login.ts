@@ -1,4 +1,4 @@
-import { setUser } from "./config";
+import { setUser } from "./config.js";
 
 // The function's name has the word "login", but apparently "login" should also be passed as an argument?
 export function handlerLogin(cmdName: string, ...args: string[]) {
