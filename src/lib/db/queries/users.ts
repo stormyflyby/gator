@@ -17,6 +17,16 @@ export async function getUser(name: string) {
   return result[0];
 }
 
-export async function deleteUsers() {
+export async function getAllUsers() {
+  const result = await db.select().from(users);
+
+  if (result.length === 0) {
+    return undefined;
+  }
+
+  return result;
+}
+
+export async function deleteAllUsers() {
   await db.delete(users);
 }
