@@ -1,9 +1,13 @@
 import { CommandsRegistry, registerCommand, runCommand } from "./command.js";
 import { handlerLogin } from "./login.js";
+import { handlerRegister } from "./register.js";
+import { handlerReset } from "./reset.js";
 
-function main() {
+async function main() {
   const registry: CommandsRegistry = {};
   registerCommand(registry, "login", handlerLogin);
+  registerCommand(registry, "register", handlerRegister);
+  registerCommand(registry, "reset", handlerReset);
 
   const args = process.argv;
   if (args.length < 3) {
@@ -14,7 +18,13 @@ function main() {
 
   const cmdName = args[2];
   const cmdArgs = args.slice(3);
-  runCommand(registry, cmdName, ...cmdArgs);
+  try {
+    await runCommand(registry, cmdName, ...cmdArgs);
+  } catch (err) {
+    console.error(err);
+    process.exit(1);
+  }
+  process.exit(0);
 }
 
 main();
