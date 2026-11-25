@@ -7,8 +7,20 @@ export async function createUser(user: InsertUser) {
   return result;
 }
 
-export async function getUser(name: string): Promise<SelectUser | undefined> {
+export async function getUserByName(
+  name: string,
+): Promise<SelectUser | undefined> {
   const result = await db.select().from(users).where(eq(users.name, name));
+
+  if (result.length === 0) {
+    return undefined;
+  }
+
+  return result[0];
+}
+
+export async function getUserById(id: string): Promise<SelectUser | undefined> {
+  const result = await db.select().from(users).where(eq(users.id, id));
 
   if (result.length === 0) {
     return undefined;
