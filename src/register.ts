@@ -8,7 +8,7 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
 
   const username = args[0];
 
-  await createUser(username);
+  await createUser({ name: username });
 
   // User created successfully
   setUser(username);
