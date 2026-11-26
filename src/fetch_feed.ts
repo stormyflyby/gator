@@ -29,7 +29,7 @@ export async function fetchFeed(feedURL: string) {
   const requiredFields = ["title", "link", "description"];
   for (const field of requiredFields) {
     if (!(field in channel)) {
-      throw new Error("invalid response");
+      throw new Error("invalid response when fetching feed");
     }
   }
 

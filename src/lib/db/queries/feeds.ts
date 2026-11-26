@@ -16,3 +16,14 @@ export async function getAllFeeds(): Promise<SelectFeed[] | undefined> {
 
   return result;
 }
+
+export async function getFeedByURL(
+  url: string,
+): Promise<SelectFeed | undefined> {
+  const result = await db.select().from(feeds).where(eq(feeds.url, url));
+
+  if (result.length === 0) {
+    return undefined;
+  }
+  return result[0];
+}

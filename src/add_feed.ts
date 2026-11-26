@@ -1,4 +1,5 @@
 import { readConfig } from "./config.js";
+import { createFeedFollow } from "./lib/db/queries/feed_follows.js";
 import { createFeed } from "./lib/db/queries/feeds.js";
 import { getUserByName } from "./lib/db/queries/users.js";
 import { SelectFeed, SelectUser } from "./lib/db/schema.js";
@@ -25,6 +26,9 @@ export async function handlerAddFeed(cmdName: string, ...args: string[]) {
     throw new Error(`failed to add feed: ${err}`);
   }
 
+  await createFeedFollow({ feedId: feed.id, userId: user.id });
+
+  console.log(`Added ${feed.name} as ${user.name}`);
   printFeed(feed, user);
 }
 
