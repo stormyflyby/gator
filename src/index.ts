@@ -7,6 +7,7 @@ import { handlerFollowing } from "./following.js";
 import { handlerLogin } from "./login.js";
 import { handlerRegister } from "./register.js";
 import { handlerReset } from "./reset.js";
+import { handlerUnfollow } from "./unfollow.js";
 import { middlewareLoggedIn } from "./user_command.js";
 import { handlerUsers } from "./users.js";
 
@@ -21,6 +22,7 @@ async function main() {
   registerCommand(registry, "feeds", handlerFeeds);
   registerCommand(registry, "follow", middlewareLoggedIn(handlerFollow));
   registerCommand(registry, "following", middlewareLoggedIn(handlerFollowing));
+  registerCommand(registry, "unfollow", middlewareLoggedIn(handlerUnfollow));
 
   const args = process.argv;
   if (args.length < 3) {

@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "../index.js";
 import {
   feedFollows,
@@ -57,6 +57,22 @@ export async function getFeedFollowsForUser(
   }
 
   return result;
+}
+
+export async function deleteFeedFollow(
+  userId: string,
+  feedId: string,
+): Promise<SelectFeedFollow | undefined> {
+  const result = await db
+    .delete(feedFollows)
+    .where(and(eq(feedFollows.userId, userId), eq(feedFollows.feedId, feedId)))
+    .returning();
+
+  if (result.length === 0) {
+    return undefined;
+  }
+
+  return result[0];
 }
 
 type FeedFollowResult = SelectFeedFollow & {
