@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "../index.js";
 import { feeds, InsertFeed, SelectFeed } from "../schema.js";
 
@@ -25,5 +25,45 @@ export async function getFeedByURL(
   if (result.length === 0) {
     return undefined;
   }
+  return result[0];
+}
+
+export async function deleteFeedByID(
+  id: string,
+): Promise<SelectFeed | undefined> {
+  const result = await db.delete(feeds).where(eq(feeds.id, id)).returning();
+
+  if (result.length === 0) {
+    return undefined;
+  }
+  return result[0];
+}
+
+export async function markFeedFetched(
+  feedId: string,
+): Promise<SelectFeed | undefined> {
+  const currentTime = new Date();
+  const result = await db
+    .update(feeds)
+    .set({ updatedAt: currentTime, lastFetchedAt: currentTime })
+    .where(eq(feeds.id, feedId))
+    .returning();
+
+  if (result.length === 0) {
+    return undefined;
+  }
+
+  return result[0];
+}
+
+export async function getNextFeedToFetch(): Promise<SelectFeed | undefined> {
+  const result: SelectFeed[] = await db.execute(
+    sql`select * from ${feeds} order by ${feeds.lastFetchedAt} nulls first`,
+  );
+
+  if (result.length === 0) {
+    return undefined;
+  }
+
   return result[0];
 }

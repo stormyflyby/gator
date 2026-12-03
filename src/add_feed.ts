@@ -1,3 +1,4 @@
+import { fetchFeed } from "./fetch_feed.js";
 import { createFeedFollow } from "./lib/db/queries/feed_follows.js";
 import { createFeed } from "./lib/db/queries/feeds.js";
 import { SelectFeed, SelectUser } from "./lib/db/schema.js";
@@ -13,6 +14,12 @@ export async function handlerAddFeed(
 
   const name = args[0];
   const url = args[1];
+
+  try {
+    await fetchFeed(url);
+  } catch (err) {
+    throw new Error(`url ${url} does not return a valid response`);
+  }
 
   let feed;
   try {

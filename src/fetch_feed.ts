@@ -33,11 +33,16 @@ export async function fetchFeed(feedURL: string) {
     }
   }
 
-  const title = channel.title;
-  const link = channel.link;
-  const description = channel.description;
+  const title: string = channel.title;
+  const link: string = channel.link;
+  const description: string = channel.description;
 
-  const items = [];
+  const items: {
+    title: string;
+    link: string;
+    description: string;
+    pubDate: Date;
+  }[] = [];
 
   if ("item" in channel) {
     if (Array.isArray(channel.item)) {
