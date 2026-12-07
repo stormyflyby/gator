@@ -17,7 +17,9 @@ export function middlewareLoggedIn(
     const user = await getUserByName(username);
 
     if (user === undefined) {
-      throw new Error(`current user ${username} not found in database`);
+      throw new Error(
+        `current user ${username} not found in database; please login or register a new user`,
+      );
     }
 
     await handler(cmdName, user, ...args);
