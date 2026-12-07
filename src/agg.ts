@@ -4,6 +4,7 @@ import {
   getNextFeedToFetch,
   markFeedFetched,
 } from "./lib/db/queries/feeds.js";
+import { createPost } from "./lib/db/queries/posts.js";
 
 export async function handlerAgg(cmdName: string, ...args: string[]) {
   if (args.length === 0) {
@@ -24,10 +25,13 @@ export async function handlerAgg(cmdName: string, ...args: string[]) {
     `Collecting feeds every ${timeBetweenReqsString} (${timeBetweenReqs} ms)`,
   );
 
+  const catchHandler = function (err: any) {
+    console.error(`error getting feed: ${err}`);
+  };
+
+  scrapeFeeds().catch(catchHandler);
   const interval = setInterval(() => {
-    scrapeFeeds().catch(() => {
-      console.error("error getting feed");
-    });
+    scrapeFeeds().catch(catchHandler);
   }, timeBetweenReqs);
 
   // use SIGINT to stop feed collection
@@ -51,7 +55,6 @@ function parseDuration(durationString: string): number {
   }
 
   const matchedString = match.at(0)!;
-  console.log(matchedString.at(-2), matchedString.at(-1));
 
   // duration string in ms
   if (matchedString.at(-2) === "m") {
@@ -103,8 +106,14 @@ async function scrapeFeeds() {
     throw new Error(`error marking feed ${feed.name} as fetched`);
   }
 
-  console.log(`Items in ${feed.name}:`);
+  console.log(`Scraping ${feed.name}`);
   for (const item of fetched.items) {
-    console.log(`* ${item.title}`);
+    await createPost({
+      title: item.title,
+      url: item.link,
+      description: item.description,
+      publishedAt: new Date(item.pubDate),
+      feedId: feed.id,
+    });
   }
 }

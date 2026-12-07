@@ -17,10 +17,16 @@ export async function handlerFollow(
     throw new Error("feed not found");
   }
 
-  const feedFollow = await createFeedFollow({
-    userId: user.id,
-    feedId: feed.id,
-  });
+  let feedFollow;
+  try {
+    feedFollow = await createFeedFollow({
+      userId: user.id,
+      feedId: feed.id,
+    });
+  } catch (err) {
+    console.log("You already followed this feed.");
+    return;
+  }
 
   console.log("Feed followed!");
   console.log(`Feed: ${feedFollow.feedName}`);
